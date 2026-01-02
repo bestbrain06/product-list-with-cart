@@ -1,0 +1,60 @@
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  @for (product of products(); track $index) {
+  <div>
+    <div class="relative flex flex-col items-stretch">
+      <picture>
+        <source media="(1024px)" [srcset]="product.image.desktop" />
+        <source media="(768px)" [srcset]="product.image.tablet" />
+        <img
+          [src]="product.image.mobile"
+          [alt]="product.name"
+          class="w-full h-64 object-cover rounded-xl"
+        />
+      </picture>
+
+      <div class="absolute -bottom-5 right-1/2 translate-x-1/2 w-4/5">
+        @if(!itemInCart(product.name)()) {
+        <button
+          (click)="cartService.addToCart(product)"
+          class="bg-white text-red font-bold border border-red cursor-pointer rounded-3xl py-4 w-full flex items-center justify-center gap-2 hover:bg-red hover:text-white hoverEffect group"
+        >
+          <img src="/assets/images/icon-add-to-cart.svg" alt="add to cart icon" />
+          <span>Add to Cart</span>
+        </button>
+
+        }@else{
+
+        <button
+          class="bg-red text-white font-bold border border-red cursor-pointer rounded-3xl px-2 py-4 w-full hover:bg-rose-900 hoverEffect group flex justify-between"
+          aria-label="Quantity selector"
+        >
+          <button
+            (click)="cartService.updateQuantity(product.name, -1)"
+            class="hover:bg-white flex h-6 w-6 items-center justify-center rounded-full border border-white hoverEffect cursor-pointer hover:text-red"
+            aria-label="Decrease quantity"
+          >
+            <img src="/assets/images/icon-decrement-quantity.svg" alt="icon decrement quantity" />
+          </button>
+
+          <span class="text-sm font-medium">{{ itemInCart(product.name)()!.quantity }} </span>
+
+          <button
+            (click)="cartService.updateQuantity(product.name, 1)"
+            class="flex h-6 w-6 items-center justify-center rounded-full border border-white hoverEffect cursor-pointer hover:bg-white hover:text-red"
+            aria-label="Increase quantity"
+          >
+            <img src="/assets/images/icon-increment-quantity.svg" alt="icon icrement quantity" />
+          </button>
+        </button>
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-0.5 mt-8">
+      <p class="text-rose-500 text-[14px]">{{ product.category }}</p>
+      <h3 class="text-rose-900 font-bold text-[16px]">{{ product.name }}</h3>
+      <span class="text-red font-semibold text-[18px]">${{ product.price.toFixed(2) }} </span>
+    </div>
+  </div>
+  }
+</div>
